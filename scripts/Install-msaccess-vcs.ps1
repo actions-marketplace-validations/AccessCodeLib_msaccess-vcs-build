@@ -2,19 +2,17 @@
 # install msaccess-vcs
 #
 param(
-    [string]$vcsUrl = "https://api.github.com/repos/josef-poetzl/msaccess-vcs-addin/releases/latest",
+    [string]$vcsUrl = "https://api.github.com/repos/joyfullservice/msaccess-vcs-addin/releases/latest",
     [string]$TargetDir = "", # empty = use current directory
     [bool]$SetTrustedLocation = $true # set trusted location for add-in folder
 )
 # URL
 # $vcsUrl = "https://api.github.com/repos/joyfullservice/msaccess-vcs-addin/releases/latest"
-# $vcsUrl = "https://api.github.com/repos/josef-poetzl/msaccess-vcs-addin/releases/latest"
 
 Write-Host "Download url: $vcsUrl"
 
-$headers = @{
-    "User-Agent" = "PowerShell"
-}
+. "$PSScriptRoot/Get-GitHubHeaders.ps1"
+$headers = Get-GitHubHeaders -Uri $vcsUrl
 $release = Invoke-RestMethod -Uri $vcsUrl -Headers $headers
 
 # zip url
